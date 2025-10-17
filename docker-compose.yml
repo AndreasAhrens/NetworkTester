@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  net-tester:
+    build: ./tester
+    container_name: net-tester
+    restart: unless-stopped
+    command: ["python", "/app/tester.py"]
+    networks:
+      - default
+
+  netdebug:
+    image: busybox
+    container_name: netdebug
+    command: ["sh", "-lc", "sleep infinity"]
+    networks:
+      - default
+
+networks:
+  default: {}
